@@ -11,6 +11,8 @@ eureka:
       defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka
 
 management:
+  server:
+    port: 8191
   tracing:
     sampling:
       probability: 1.0
