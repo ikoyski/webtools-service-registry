@@ -1,4 +1,5 @@
 FROM eclipse-temurin:21-jre-jammy
-EXPOSE 8080
+ENV SPRING_PROFILES_ACTIVE=homelab
+EXPOSE 8188
 ADD target/*.jar app.jar
-ENTRYPOINT ["java", "-Dspring.profiles.active=private", "-jar", "/app.jar"]
+ENTRYPOINT ["java", "-jar", "/app.jar"]
