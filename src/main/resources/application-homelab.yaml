@@ -1,0 +1,24 @@
+server:
+  port: 8188
+
+spring:
+  application:
+    name: webtools-service-registry
+
+eureka:
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:webtools-service-registry}
+  client:
+    register-with-eureka: ${EUREKA_CLIENT_REGISTER_WITH_EUREKA:false}
+    fetch-registry: ${EUREKA_CLIENT_FETCH_REGISTRY:false}
+    serviceUrl:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
