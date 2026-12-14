@@ -40,10 +40,10 @@ To build the project and install the artifact to your local repository:
 
 ### Running the Service Registry
 
-To start the Eureka server with the default homelab profile:
+To run Eureka locally with the homelab profile:
 
 ```bash
-./mvnw spring-boot:run
+SPRING_PROFILES_ACTIVE=homelab ./mvnw spring-boot:run
 ```
 
 To select the public profile explicitly:
