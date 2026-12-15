@@ -62,3 +62,11 @@ The homelab profile listens on port `8188`; the public profile uses its own conf
 - `Dockerfile.render`: Render container image; selects `public`.
 - `.github/workflows/maven.yml`: Maven verification on pull requests and image publication from `master`.
 - `Jenkinsfile`: CI/CD pipeline definition.
+
+## Homelab deployment context
+
+This repository owns the Eureka service-registry application. The homelab deployment runs it as an internal service-discovery dependency; it is not a public application endpoint.
+
+Private deployment owner: `ikoyski/myhomelab`, `pve/prod-pve/`. The runtime profile, internal listener and management binding are defined by the prod-pve Compose and Config Server files.
+
+The application repository owns implementation and tests; the private homelab repository owns the deployment definition, host assignment, published ports, Caddy/Cloudflare routes, persistent volumes and operational runbooks. Read `ikoyski/myhomelab/docs/agent-start-here.md` and `docs/repository-catalog.md` there, then inspect the target guest's Compose/Caddy/configuration before operating. If you lack access to that private repository, do not infer private addresses, ports, routes, mounts, credentials or live health. Do not duplicate private allowlists, OAuth client details, tokens, certificates or host mappings into this repository.
